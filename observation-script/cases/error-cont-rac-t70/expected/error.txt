@@ -1,0 +1,2 @@
+Error TC_MESSAGE: cinter.GenerateScript._generate Exception: failed generating script(type_=continfo)
+Error TC_MESSAGE: Generate and Send failed.
