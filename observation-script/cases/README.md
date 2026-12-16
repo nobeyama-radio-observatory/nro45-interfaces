@@ -25,7 +25,7 @@ nobs 2.230904_public に入力の表を与えて作った観測指示書です�
 
 各ケースは `input/`（入力の表）と `expected/`（nobs の出力）からなります。起点の表は、`input/` の `.nobserve`（線）か `.cobserve`（連続波）です。
 
-### nobs が出力を作るケース（15）
+### nobs が出力を作るケース（22）
 
 | ケース | 観測モード | 受信機 | 補足 |
 |---|---|---|---|
@@ -41,6 +41,15 @@ nobs 2.230904_public に入力の表を与えて作った観測指示書です�
 | `ra-h22h40` | RA | H22、H40 | OFF 点を絶対座標で与える |
 | `gm-t70-lb` | GM（3×3） | T70 | 天体を銀河座標で与える |
 | `cont-csc-h40` | CSC（連続波） | H40 | `continfo` も出る |
+| `psw-h40-2off` | SP（PSW） | H40 | `psw-h40` の入力を書き換えた。OFF が2種類（`1*2*`）、較正の間隔 2、くり返し 5 |
+| `psw-forest-2off` | SP（PSW） | FOREST 4 ビーム | `psw-forest-sfjo` の入力を書き換えた。OFF が2種類（`1*2*`）、較正の間隔 2、くり返し 5 |
+| `psw-forest-1beam-usbh` | SP（PSW） | FOREST 1 ビーム | `psw-forest-1beam` の入力を書き換えた。IF が `USB-H`、ビームの回転角 90°、`SYNFENUM` に別の値（`3,4`） |
+| `psw-forest-nbeam-empty` | SP（PSW） | FOREST | `psw-forest-1beam` の入力の `N_BEAM` を空にした |
+| `otf-t70-y-pa` | OTF | T70 | `otf-t70` の入力を書き換えた。方向 Y、位置角 30°、行 3〜10、OFF が2種類、較正の間隔 2、くり返し 2 |
+| `otf-forest-blocks` | OTF | FOREST | `otf-forest-osjo` の入力を書き換えた。ブロックが2つ（間隔 30″）、位置角 −12.5°、行 2〜7、`PATTERN` が `1***` |
+| `otf-forest-repeat` | OTF | FOREST | `otf-forest-osjo` の入力を書き換えた。くり返し 2、OFF が2種類（`1*2**`）、方向 Y、ビームの回転角 90° |
+
+下の7つ（`psw-h40-2off` から）は、Lettuce で指示書の作成を作り直すときに、ほかのケースにない条件を確かめるために足しました（2026-12-16）。作り方はほかのケースと同じです。
 
 ### nobs がエラーで止まるケース（6）
 
@@ -58,7 +67,6 @@ nobs 2.230904_public に入力の表を与えて作った観測指示書です�
 ## まだ無いケース
 
 - 太陽系の天体、水平座標、B1950
-- OTF の複数ブロック、Y 方向、位置角
 - 分光計の窓（SPWIN）やサブアレイを使う装置の表
 - CSC のポインティング
 - T70 と FOREST の組み合わせ
